@@ -6,7 +6,13 @@ import dynamic from "next/dynamic";
 // Dynamically import ApexCharts to avoid SSR issues
 const Chart = dynamic(() => import("react-apexcharts"), { ssr: false });
 
-const LineChart = () => {
+interface LineChartProps {
+    labels: string[];
+    data: number[];
+    title?: string;
+}
+
+const LineChart = ({ labels, data, title = "Monthly Data Overview" }: LineChartProps) => {
     const options = {
         chart: {
             id: "basic-line-chart",
@@ -18,7 +24,7 @@ const LineChart = () => {
             },
         },
         xaxis: {
-            categories: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"],
+            categories: labels,
         },
         stroke: {
             curve: "smooth" as const,
@@ -29,7 +35,7 @@ const LineChart = () => {
             borderColor: "#f1f1f1",
         },
         title: {
-            text: "Monthly Data Overview",
+            text: title,
             align: "left" as const,
             style: {
                 fontSize: "18px",
@@ -43,8 +49,8 @@ const LineChart = () => {
 
     const series = [
         {
-            name: "Performance",
-            data: [30, 40, 35, 50, 49, 60, 70, 91, 125],
+            name: "Value/Count",
+            data: data,
         },
     ];
 
